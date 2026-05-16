@@ -1,0 +1,173 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>{{ score.company.target_name }} — Scorecard</title>
+  <style>
+    body {
+      font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color:#0f172a;
+      font-size:11px;
+      margin:28px;
+      line-height:1.5;
+    }
+
+    .header {
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      border-bottom:2px solid #0f172a;
+      padding-bottom:6px;
+      margin-bottom:10px;
+    }
+    .brand{font-size:18px;font-weight:800;text-transform:uppercase;}
+    .meta{font-size:10px;color:#64748b;}
+    .score-box {
+      border:1px solid #cbd5e1;
+      border-radius:6px;
+      padding:6px 10px;
+      text-align:center;
+      min-width:60px;
+    }
+    .score-value{font-size:16px;font-weight:700;}
+    .score-label{font-size:9px;color:#6b7280;text-transform:uppercase;letter-spacing:0.04em;}
+
+    .layout {
+      width:100%;
+      border-collapse:collapse;
+      table-layout:fixed;
+    }
+    .col-left {
+      width:60%;
+      vertical-align:top;
+      padding-right:18px;
+      border-right:1px solid #e5e7eb;
+    }
+    .col-right {
+      width:40%;
+      vertical-align:top;
+      padding-left:18px;
+    }
+
+    .block-title {
+      margin-top:10px;
+      margin-bottom:4px;
+      font-size:11px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:0.03em;
+    }
+
+    table.scorecard {
+      width:100%;
+      border-collapse:collapse;
+      font-size:10px;
+      margin-top:6px;
+    }
+    table.scorecard th, table.scorecard td {
+      padding:5px 4px;
+      border-bottom:1px solid #e2e8f0;
+    }
+    table.scorecard th {
+      background:#f8fafc;
+      text-align:left;
+      font-weight:600;
+    }
+    .num{text-align:right;font-variant-numeric:tabular-nums;}
+
+    .footer {
+      border-top:1px solid #e2e8f0;
+      margin-top:16px;
+      padding-top:6px;
+      font-size:9px;
+      color:#64748b;
+      text-align:center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <div class="brand">{{ score.company.target_name }}</div>
+      <div class="meta">{{ platform_name }} · Generated: {{ generated_at }} · Score ID: {{ score.id }}</div>
+    </div>
+    <div class="score-box">
+      <div class="score-value">{{ score.score_quality_0to1|floatformat:2 }}</div>
+      <div class="score-label">Quality Score</div>
+    </div>
+  </div>
+
+  <!-- TWO-COLUMN LAYOUT -->
+  <table class="layout">
+    <tr>
+      <!-- LEFT COLUMN: Company info & analysis -->
+      <td class="col-left">
+        <div style="font-size:13px;font-weight:700;text-transform:uppercase;">
+          {{ score.company.target_name}}
+        </div>
+        <div style="font-size:10px;color:#6b7280;text-transform:uppercase;margin-bottom:6px;">
+          {{ score.extracted.cim_fields.big_idea_and_business_model.business_description|default:"Enterprise Generative AI Platform" }}
+        </div>
+
+        <div class="block-title">Business Overview</div>
+        <p>{{ score.extracted.business_overview }}</p>
+
+        <div class="block-title">Investment Outlook</div>
+        <p>{{ score.extracted.investment_outlook }}</p>
+
+        <div class="block-title">Investment Thesis</div>
+        <p>{{ score.extracted.investment_thesis }}</p>
+
+        <div class="block-title">Competitive Differentiation</div>
+        <p>{{ score.extracted.competitive_differentiation }}</p>
+
+        <div class="block-title">Valuation Implication</div>
+        <p>{{ score.extracted.valuation_implication }}</p>
+      </td>
+
+      <!-- RIGHT COLUMN: Scorecard + metrics -->
+      <td class="col-right">
+
+
+
+        <div class="block-title">Current Metrics</div>
+        <p>{{ score.extracted.current_metrics }}</p>
+
+        <div class="block-title">Comparable Analysis</div>
+        <p>{{ score.extracted.comparable_analysis }}</p>
+
+        <div class="block-title">Leadership & Proven Experience</div>
+        <p>{{ score.extracted.leadership_experience }}</p>
+
+        <div class="block-title">Investment Risks Snapshot</div>
+        <p>{{ score.extracted.investment_risks }}</p>
+      </td>
+    </tr>
+  </table>
+
+    <table class="scorecard">
+          <thead>
+            <tr><th>Metric</th><th class="num">Score</th></tr>
+          </thead>
+         <div class="block-title">Scorecard</div> <tbody>
+            {% for metric_name, m in score.metrics.items %}
+              <tr>
+                <td>{{ metric_name }}</td>
+                <td class="num">{{ m.score_1to3 }}</td>
+              </tr>
+            {% endfor %}
+            <tr>
+              <td><strong>Composite Score</strong></td>
+              <td class="num"><strong>{{ score.score_quality_0to1|floatformat:2 }}</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+  <div class="footer">
+    {{ platform_name }} — Confidential. For diligence and evaluation only.
+  </div>
+
+</body>
+</html>

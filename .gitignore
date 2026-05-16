@@ -1,0 +1,77 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+.eggs/
+*.manifest
+*.spec
+
+# Django specific
+*.log
+*.pot
+*.pyc
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+static/
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+my_env/
+
+# IDEs & Editors
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# OS generated
+.DS_Store
+Thumbs.db
+
+# Migrations (keep __init__.py so Django detects them)
+*/migrations/__pycache__/
+*/migrations/*.pyc
+!*/migrations/__init__.py
+*/__pycache__/
+
+# Coverage / Testing
+.coverage
+coverage.xml
+htmlcov/
+.pytest_cache/
+nosetests.xml
+test-results.xml
+
+# Build / Distribution
+build/
+dist/
+*.tar.gz
+*.whl
+
+# Backup files
+*.bak
+*.swp
+*.swo
+*~
+
+
+# Python bytecode / caches
+*$py.class
+
+# Virtual envs
+.env/
+# Django bits
+*.sqlite3
+logs/
+run/
+celery_worker.log
